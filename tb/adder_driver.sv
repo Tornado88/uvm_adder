@@ -22,9 +22,10 @@ class adder_driver extends uvm_driver #(adder_txn);
 
   // run_phase 是 task，消耗仿真时间
   virtual task run_phase(uvm_phase phase);
-    vif.valid <= 1'b0;
-    vif.a     <= '0;
-    vif.b     <= '0;
+    // 复位期间通过 clocking block 输出空闲值，与 drive_one() 的驱动方式保持一致
+    vif.drv_cb.valid <= 1'b0;
+    vif.drv_cb.a     <= '0;
+    vif.drv_cb.b     <= '0;
     @(posedge vif.rst_n);            // 等复位结束
 
     forever begin
